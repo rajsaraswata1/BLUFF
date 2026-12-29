@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101b19" />
+  <title>Bluff Club — Card night, together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=finishers" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Bluff Club home"><span class="brand-mark">♠</span><span>bluff<span class="brand-light">club</span></span></a>
+      <nav class="top-nav"><a class="active" href="#home">Play</a><a href="#how-to-play">How to play</a></nav>
+      <button class="profile" aria-label="Your profile"><span class="profile-avatar">Y</span><span class="profile-name">You</span><span class="chevron">⌄</span></button>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> YOUR FRIEND GROUP, YOUR TABLE</div>
+          <h1>Good friends.<br><em>Bad poker faces.</em></h1>
+          <p>Get the gang together for a round of Bluff. Make your claim, keep a straight face, and call your friends out.</p>
+          <div class="hero-actions"><button class="button primary" id="createRoom"><span>＋</span> Create a room</button><button class="button secondary" id="joinButton">Join a room <span>↗</span></button></div>
+          <div class="quick-note"><span class="note-icon">♧</span><span><b>2–10 players</b> · Invite your crew · No downloads</span></div>
+        </div>
+        <div class="hero-art" aria-label="A hand of playing cards"><div class="glow"></div><div class="playing-card card-back c-back"><span>♠</span></div><div class="playing-card card-red c-red"><div>A<br><b>♥</b></div><span class="big-suit">♥</span><div class="upside">A<br><b>♥</b></div></div><div class="playing-card card-dark c-dark"><div>K<br><b>♠</b></div><span class="big-suit">♠</span><div class="upside">K<br><b>♠</b></div></div><div class="playing-card card-red c-front"><div>Q<br><b>♦</b></div><span class="big-suit">♦</span><div class="upside">Q<br><b>♦</b></div></div><div class="art-caption"><span class="caption-line"></span> THE ONLY GAME WHERE LYING IS THE POINT</div></div>
+      </section>
+
+      <section class="section-head"><div><div class="eyebrow muted">PICK UP WHERE YOU LEFT OFF</div><h2>Your tables</h2></div><button class="text-button" id="browseRooms">Browse rooms <span>→</span></button></section>
+      <section class="room-list" id="roomList"><div class="empty-rooms">No active tables yet. Create one and send its code to your friends.</div></section>
+      <section id="roomPanel" class="game-panel hidden" aria-live="polite"></section>
+      <section class="how-section" id="how-to-play"><div class="eyebrow muted">GAME GUIDE · 2 TO 10 PLAYERS</div><h2>How to play Bluff</h2><p class="rules-intro">Use one standard 52-card deck. Deal all cards to the players. The player holding the Ace of Spades starts and chooses any rank from Ace / 1 through King. The goal is to get rid of every card in your hand.</p><div class="steps"><div class="step"><span class="step-number">01</span><div class="step-icon">🂠</div><h3>Choose a rank and play</h3><p>The starting player chooses a rank from A / 1 through K. On your turn, choose 1–4 cards and place them face down, claiming that same rank. Everyone sees the current player and rank.</p></div><div class="step"><span class="step-number">02</span><div class="step-icon">👀</div><h3>Check, play, or pass</h3><p>On your turn, choose Check, Put next card, or Pass. If the checked cards match the rank, the checker takes the pile and the player who played them gets the next turn. If a bluff is caught, the player who played it takes the pile and the checker gets the next turn.</p></div><div class="step"><span class="step-number">03</span><div class="step-icon">🏆</div><h3>Pass the whole table</h3><p>If every player passes consecutively, the cards on the board are cleared and the last player to pass gets the next turn and chooses a new rank. Any new card play resets the pass count. Play your last card and win if nobody checks it before the next player adds a card.</p></div></div><div class="rules-note"><span>♠</span><div><b>Players:</b> 2 minimum, 10 maximum. Bluff needs at least 2 players. <b>Best with:</b> 4–8 friends.</div></div></section>
+    </main>
+    <footer><span class="brand mini"><span class="brand-mark">♠</span> bluff<span class="brand-light">club</span></span><span>Made for game night. And questionable friendships.</span><span>© 2025 Bluff Club</span></footer>
+  </div>
+
+  <div class="modal-overlay hidden" id="modalOverlay"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div class="modal-suit">♠</div><div class="eyebrow muted">LET’S GET THE TABLE GOING</div><h2 id="modalTitle">Create a room</h2><p class="modal-copy">Set your table size and share the code with your friends.</p><label for="playerName">Your name</label><input id="playerName" maxlength="20" placeholder="e.g. Alex" value="You"/><label for="roomName">Room name</label><input id="roomName" maxlength="28" placeholder="Friday Night Bluff" value="Friday Night Bluff"/><div class="settings-grid"><div><label for="maxPlayers">Player limit</label><select id="maxPlayers"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7">7 players</option><option value="8" selected>8 players</option><option value="9">9 players</option><option value="10">10 players</option></select></div><div><label for="turnTimer">Turn timer</label><select id="turnTimer"><option>30 seconds</option><option selected>45 seconds</option><option>60 seconds</option><option>No timer</option></select></div></div><div class="modal-actions"><button class="button secondary" id="cancelModal">Maybe later</button><button class="button primary" id="confirmCreate">Create room <span>→</span></button></div></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <aside class="chatbot" id="chatbot"><button class="chat-launch" id="chatLaunch">♧ <span>Ask Bluff Bot</span></button><section class="chatbox hidden" id="chatbox" aria-label="Bluff rules chatbot"><header><span class="chat-avatar">♠</span><div><b>Bluff Bot</b><small>Rules and game help</small></div><button id="chatClose" aria-label="Close chat">×</button></header><div class="chat-messages" id="chatMessages"><p class="bot-message">Hi! Ask me about Bluff rules, ranks, turns, or rooms.</p></div><div class="chat-suggestions"><button data-question="How do ranks work?">How do ranks work?</button><button data-question="What happens when I check?">What happens when I check?</button><button data-question="When do I win?">When do I win?</button></div><form id="chatForm"><input id="chatInput" placeholder="Ask a question…" maxlength="180" autocomplete="off"/><button type="submit" aria-label="Send message">➤</button></form></section></aside>
+  <script src="app.js?v=deploy"></script>
+</body>
+</html>

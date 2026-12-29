@@ -1,0 +1,10 @@
+{
+  "name": "bluff-club",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "description": "A small real-time Bluff card game for friends",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
